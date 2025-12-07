@@ -1,5 +1,6 @@
-neuralintents
-tensorflow
+tensorflow==2.15.0
+neuralintents==0.2.0
 numpy
 nltk
-pandas
+pandas-datareader
+yfinance

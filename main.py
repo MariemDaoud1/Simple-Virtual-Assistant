@@ -1,20 +1,23 @@
-from neuralintents import GenericAssistant
+from neuralintents import BasicAssistant as Basic
 import pandas_datareader as pdr
 import pandas_datareader.data as web
 import sys
 
-stock_tickers = ['AAPL', 'GOOGL', 'MSFT', 'AMZN', 'TSLA']
+import yfinance as yf
 
-todos = ['Buy groceries', 'Finish project report', 'Schedule dentist appointment']
+stock_tickers = ['AAPL', 'GOOGL', 'MSFT', 'AMZN', 'TSLA']
 
 def stock_function():
     for ticker in stock_tickers:
         try:
-            data = web.DataReader(ticker, 'yahoo')
+            stock = yf.Ticker(ticker)
+            data = stock.history(period="5d")  # derniers 5 jours
             print(f"Latest data for {ticker}:")
             print(data.tail(1))
         except Exception as e:
             print(f"Could not retrieve data for {ticker}: {e}")
+
+todos = ["Buy groceries", "Finish project report", "Schedule dentist appointment"]
 
 def todo_show():
     print("Your to-do list:")
@@ -37,3 +40,20 @@ def todo_remove():
 def exit_function():
     print("Exiting the assistant. Goodbye!")
     sys.exit(0)
+
+mappings = {
+    "stocks": stock_function,
+    "todoshow": todo_show,
+    "addtodo": todo_add,
+    "removetodo": todo_remove,
+    "goodbye": exit_function
+}
+
+assistant = Basic('intents.json',mappings)
+assistant.fit_model(epochs=50)
+assistant.save_model()
+
+while True:
+    message = input("You: ")
+    response = assistant.process_input(message)
+    print("Assistant:", response)

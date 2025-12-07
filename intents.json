@@ -15,26 +15,6 @@
       "responses": ["You're welcome!", "No problem!", "Glad I could help!"]
     },
     {
-      "tag": "stock_price",
-      "patterns": ["What's the stock price of Apple?", "Get me the stock price for Google", "Stock price of Microsoft"],
-      "responses": ["Let me check that for you.", "Fetching the stock price now."]
-    },
-    {
-      "tag": "weather",
-      "patterns": ["What's the weather like?", "Tell me the weather forecast", "Is it going to rain today?"],
-      "responses": ["Let me check the weather for you.", "Fetching the weather forecast now."]
-    },
-    {
-      "tag": "time",
-      "patterns": ["What time is it?", "Can you tell me the current time?", "What's the time now?"],
-      "responses": ["Let me check the time for you.", "Fetching the current time now."]
-    },
-    {
-      "tag": "date",
-      "patterns": ["What's the date today?", "Can you tell me today's date?", "What's the date now?"],
-      "responses": ["Let me check the date for you.", "Fetching today's date now."]
-    },
-    {
       "tag": "joke",
       "patterns": ["Tell me a joke", "Make me laugh", "Do you know any jokes?"],
       "responses": ["Why did the scarecrow win an award? Because he was outstanding in his field!", "I would tell you a construction joke, but I'm still working on it."]
@@ -42,7 +22,7 @@
     {
         "tag":"todoshow",
         "patterns":["show me my todo list","what is on my todo list","do I have any todos"],
-        "responses":["Here is your todo list:"]
+        "responses":[""]
     },
     {
         "tag":"addtodo",
@@ -58,6 +38,11 @@
       "tag": "unknown",
       "patterns": [],
       "responses": ["I'm not sure I understand. Can you rephrase?", "Sorry, I don't have an answer for that."]
+    },
+    {
+      "tag": "stocks",
+      "patterns": ["show my stocks", "what are my stocks", "list my stocks"],
+      "responses": [""]
     }
   ]
 }
